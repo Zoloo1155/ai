@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Туслах</title>
+    <script src="https://js.puter.com/v2/"></script>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f4f9; display: flex; justify-content: center; padding: 20px; }
+        .container { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); width: 100%; max-width: 600px; }
+        textarea { width: 100%; height: 100px; padding: 10px; border: 1px solid #ddd; border-radius: 4px; resize: none; }
+        button { background: #007bff; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; margin-top: 10px; }
+        button:disabled { background: #ccc; }
+        #output { margin-top: 20px; white-space: pre-wrap; background: #272822; color: #f8f8f2; padding: 15px; border-radius: 4px; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>AI-аас асуух</h2>
+    <textarea id="userInput" placeholder="Жишээ нь: Binary search алгоритм бичиж өгөөч..."></textarea>
+    <button id="sendBtn">Илгээх</button>
+    
+    <div id="output"></div>
+</div>
+
+<script>
+    const sendBtn = document.getElementById('sendBtn');
+    const userInput = document.getElementById('userInput');
+    const output = document.getElementById('output');
+
+    sendBtn.onclick = async () => {
+        const prompt = userInput.value.trim();
+        if (!prompt) return alert("Асуултаа бичнэ үү!");
+
+        // Товчлуур болон дэлгэцийг бэлдэх
+        sendBtn.disabled = true;
+        sendBtn.innerText = "Уншиж байна...";
+        output.style.display = "block";
+        output.innerText = "AI хариулж байна...";
+
+        try {
+            // Puter AI дуудлага
+            const response = await puter.ai.chat(prompt, { model: "openai/gpt-4o" });
+            
+            // Хариуг хэвлэх
+            output.innerText = response;
+        } catch (error) {
+            output.innerText = "Алдаа гарлаа: " + error.message;
+        } finally {
+            sendBtn.disabled = false;
+            sendBtn.innerText = "Илгээх";
+        }
+    };
+</script>
+
+</body>
+</html>
